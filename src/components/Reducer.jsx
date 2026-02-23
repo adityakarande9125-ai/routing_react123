@@ -1,0 +1,31 @@
+import React, {useReducer} from 'react';
+
+function Reducer() {
+
+    const reducer=(state, action)=>{
+      switch (action.type) {
+        case "INC":
+           return state + 1;
+        case "DEC":
+          return state - 1;
+        case "RESET" :
+          return 0;
+        case "DOUBLE":
+          return state * 2;
+      }
+        
+    };
+    const [count,setCount]= useReducer(reducer,0);
+
+      return (
+    <div>
+        <h1>count is {count}</h1>
+        <button className='btn btn-primary m-3' onClick={()=>setCount(10)}>Click</button>
+
+        
+
+    </div>
+  )
+}
+
+export default Reducer
