@@ -2,62 +2,58 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import {createBrowser} from 'react-router-dom'
-import  Layoutfromimportimport Productimportimportimportimportimport Memoization from './components/Memoization'
- Reducer from './components/Reducer'
- NotFound from './components/NotFound'
- Contact from './components/Contact'
- Product from './components/Product'
- from './components/Product'
- { Children } from 'react'
- './components/comman/Layout'
- input Home from "./components/Register"; 
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import Layout from './components/comman/Layout'
+import Home from './components/Home'
+import Register from './components/Register'
+import Product from './components/Product'
+import Contact from './components/Contact'
+import NotFound from './components/NotFound'
+import Reducer from './components/Reducer'
+import Memoization from './components/Memoization'
 
-createBrowserRouter([
+const router=createBrowserRouter([
   {
     path:'',
-    element:<layout/>,
-    children: [
+    element:<Layout/>,
+    children:[
       {
-        index: true,
-        element: <Home/>,
+        index:true,
+        element:<Home/>
       },
       {
-        path: "register",
-        element:<Register/>,
+        path:'register',
+        element:<Register/>
       },
-      // {
-      //   path:"products/:id",
-      //   element:<Product/>,
-      // },
+      {
+        path:"products/:id",
+        element:<Product/>
+      },
       {
         path:"contact",
-        element: <Contact/>,
+        element:<Contact/>
       },
       {
         path:"reducer",
-        element:<Reducer/>,
+        element:<Reducer/>
       },
       {
-        path: "memoization",
-        element: <Memoization/>,
+        path:"memoization",
+        element:<Memoization/>
       },
       {
         path:"*",
-        element:<NotFound/>,
-      },
+        element:<NotFound/>
+      }
     ]
-  },
-  
-
-])
-
+  }
+ ])
 function App() {
   
 
   return (
     <>
-     <RouterProvider router= {router/>}
+    <RouterProvider router={router} />
     </>
   )
 }
